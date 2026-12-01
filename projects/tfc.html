@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TF-C encoder pilot and a separate Transformer diagnostic from research training with Prof. Chenggang Wang.">
+  <meta name="author" content="Gia Nhu Dinh">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Time-Frequency Consistency (TF-C) — Gia Nhu Dinh">
+  <meta property="og:description" content="TF-C encoder pilot and a separate Transformer diagnostic from research training with Prof. Chenggang Wang.">
+  <title>Time-Frequency Consistency (TF-C) — Gia Nhu Dinh</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/evidence-viewer.css">
+  <script src="../assets/evidence-viewer.js" defer></script>
+  
+  
+  <link rel="canonical" href="https://dlgn04.github.io/projects/tfc.html">
+  <meta property="og:url" content="https://dlgn04.github.io/projects/tfc.html">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="case-shell">
+    <header class="case-masthead">
+      <a class="name" href="../index.html">Gia Nhu Dinh<span class="name-period">.</span></a>
+      <nav aria-label="Portfolio"><a href="../index.html#projects">Projects</a><a href="../assets/Gia_Nhu_Dinh_CV.pdf">Resume</a><a href="mailto:dinhlegianhu@gmail.com">Contact</a></nav>
+    </header>
+    <p class="case-breadcrumb"><a href="../index.html#project-tfc">Selected Projects</a></p>
+    <main id="main" tabindex="-1">
+      <article class="case-article">
+        <header class="case-heading">
+          <h1>Time-Frequency Consistency (TF-C)</h1>
+          <p class="case-byline">Research training with Prof. Chenggang Wang<br>University of Oklahoma · Sep–Oct 2026</p>
+          <p class="case-lead">I adapted a TF-C pipeline in PyTorch to study time-series encoders. My work combined experiment setup, model evaluation, and targeted debugging.</p>
+          <p class="tools-line">Python · PyTorch · CNNs · Transformers · Model evaluation</p>
+        </header>
+        
+  <section aria-labelledby="results">
+    <h2 id="results">CNN and temporal-patch Transformer pilot</h2>
+    <p>Weekly Report #5 compares a historical three-layer CNN with an experimental temporal-patch Transformer on the same data splits and training steps. I adapted the pretraining and transfer pipeline and evaluated the two encoders.</p>
+    <figure class="evidence-figure case-figure">
+      <a class="evidence-link" data-evidence data-evidence-title="TF-C pilot results — Weekly Report #5" data-original-src="../assets/evidence/01_tfc_pilot_results.png" href="../assets/evidence/crops/tfc-results.png" aria-label="Enlarge: TF-C pilot results — Weekly Report #5">
+        <img src="../assets/evidence/crops/tfc-results.png" width="1783" height="475" alt="Original results table: CNN final test accuracy 94.57%, macro F1 0.9066; temporal-patch Transformer accuracy 96.01%, macro F1 0.9362. The full table also shows different encoder sizes and validation metrics." loading="lazy" decoding="async">
+      </a>
+      <figcaption>
+        <p class="figure-caption">Reported encoder comparison on identical splits and training steps.</p>
+        <p class="figure-source">Source: <a href="../assets/evidence/01_tfc_pilot_results.png" title="Weekly_Report_5_GiaNhu.pdf">TF-C Weekly Report #5 (2026), p. 2</a></p>
+      </figcaption>
+    </figure>
+    <p class="project-scope">Single-run pilot with different encoder sizes; not a parameter-matched benchmark or an exact reproduction of the paper’s experiments.</p>
+  </section>
+  <section aria-labelledby="diagnostic">
+    <h2 id="diagnostic">A separate batch-composition diagnostic</h2>
+    <p>I checked whether a fixed sample retained the same embedding when its batch neighbors changed. Setting <code>batch_first=True</code> removed the observed dependence in this check.</p>
+    <figure class="evidence-figure case-figure">
+      <a class="evidence-link" data-evidence data-evidence-title="Transformer batch-composition diagnostic" data-original-src="../assets/evidence/03_tfc_transformer_diagnostic.png" href="../assets/evidence/crops/tfc-diagnostic.png" aria-label="Enlarge: Transformer batch-composition diagnostic">
+        <img src="../assets/evidence/crops/tfc-diagnostic.png" width="1600" height="374" alt="Original diagnostic table comparing embeddings across batch compositions before and after batch_first=True." loading="lazy" decoding="async">
+      </a>
+      <figcaption>
+        <p class="figure-caption">Fixed-sample embedding check under changing batch composition.</p>
+        <p class="figure-source">Source: <a href="../assets/evidence/03_tfc_transformer_diagnostic.png" title="Blue White and Grey Modern Thesis Defense Presentation-5.pdf">TF-C Research Presentation (2026), p. 19</a></p>
+      </figcaption>
+    </figure>
+    <p class="project-scope">This repository diagnostic is separate from the temporal-patch pilot. Full-pipeline validation remained incomplete.</p>
+  </section>
+  <details class="supporting-evidence">
+    <summary>Supporting evidence: terminal evaluation output</summary>
+    <p>The recorded final 120-update evaluation includes the test metrics and confusion matrices.</p>
+    <figure class="evidence-figure case-figure">
+      <a class="evidence-link" data-evidence data-evidence-title="Final 120-update evaluation" data-original-src="../assets/evidence/02_tfc_terminal_evaluation.png" href="../assets/evidence/crops/tfc-terminal.png" aria-label="Enlarge: Final 120-update evaluation">
+        <img src="../assets/evidence/crops/tfc-terminal.png" width="1667" height="483" alt="Original terminal output for CNN and temporal-patch Transformer with final test metrics and confusion matrices." loading="lazy" decoding="async">
+      </a>
+      <figcaption>
+        <p class="figure-caption">Recorded test metrics and confusion matrices.</p>
+        <p class="figure-source">Source: <a href="../assets/evidence/02_tfc_terminal_evaluation.png" title="Weekly_Report_5_GiaNhu.pdf">TF-C Weekly Report #5 (2026), p. 2</a></p>
+      </figcaption>
+    </figure>
+  </details>
+      </article>
+      <footer class="site-footer">
+        <div class="case-footer-links"><a href="../index.html#projects">All projects</a><a href="../assets/Gia_Nhu_Dinh_CV.pdf">View Resume (PDF)</a></div>
+        <a href="#top">Back to top</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
